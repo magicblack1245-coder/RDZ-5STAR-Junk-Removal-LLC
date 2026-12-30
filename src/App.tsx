@@ -36,7 +36,7 @@ const phone = '(602) 487-1886';
 const phoneHref = 'tel:+16024871886';
 
 const photos = {
-  hero: 'https://images.pexels.com/photos/33057396/pexels-photo-33057396.jpeg?auto=compress&cs=tinysrgb&w=1800',
+  hero: 'https://images.pexels.com/photos/37322729/pexels-photo-37322729.jpeg?auto=compress&cs=tinysrgb&w=1800',
   moving: 'https://images.pexels.com/photos/5933476/pexels-photo-5933476.jpeg?auto=compress&cs=tinysrgb&w=1200',
   sofa: 'https://images.pexels.com/photos/7464712/pexels-photo-7464712.jpeg?auto=compress&cs=tinysrgb&w=1200',
   boxes: 'https://images.pexels.com/photos/7464673/pexels-photo-7464673.jpeg?auto=compress&cs=tinysrgb&w=1200',
@@ -230,6 +230,7 @@ function Header({
 
   return (
     <header className="site-header">
+      <div className="header-top"><a href={phoneHref}><Phone size={13} /> {phone}</a><span><MapPin size={13} /> Phoenix, Arizona</span></div>
       <div className="header-inner">
         <button className="brand" onClick={() => navigate('home')} aria-label="RDZ 5STAR home">
           <img src="/rdz-star-logo.svg" alt="RDZ 5STAR Junk Removal LLC" />
@@ -287,31 +288,38 @@ function BackToTop() {
 function HomePage({ navigate }: { navigate: (page: Page) => void }) {
   return <>
     <section className="hero-section">
-      <div className="hero-image" style={{ backgroundImage: `url(${photos.hero})` }} />
-      <div className="hero-overlay" />
-      <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" /><div className="hero-spark spark-one" /><div className="hero-spark spark-two" />
-      <div className="container hero-content">
-        <div className="hero-copy"><span className="eyebrow light"><span className="eyebrow-dot" /> Phoenix, Arizona</span><h1>Make space for <em>what matters.</em></h1><p>Junk removal and hauling that helps Phoenix homes, properties, and projects move forward.</p><div className="hero-actions"><a className="button button-red" href={phoneHref}><Phone size={17} /> Call Now</a><button className="button button-light" onClick={() => navigate('contact')}>Request a Free Quote <ArrowRight size={17} /></button></div><a className="hero-phone" href={phoneHref}>{phone} <span>Speak with the team</span></a></div>
-        <div className="hero-note"><span>01 / 06</span><strong>Clear it.<br />Load it.<br />Done.</strong><ArrowDownRight size={30} /></div>
+      <span className="giant-word hero-word-left" aria-hidden="true">RDZ</span>
+      <span className="giant-word hero-word-right" aria-hidden="true">5STAR</span>
+      <div className="hero-stage">
+        <div className="hero-copy"><span className="eyebrow"><span className="eyebrow-dot" /> Phoenix, Arizona</span><p>Junk removal and hauling that helps Phoenix homes, properties, and projects move forward.</p><h1>Make space for <em>what matters.</em></h1><div className="hero-actions"><a className="button button-red" href={phoneHref}><Phone size={16} /> Call Now</a><button className="button button-light" onClick={() => navigate('contact')}>Request a Free Quote <ArrowRight size={16} /></button></div><a className="hero-phone" href={phoneHref}>{phone} <span>Speak with the team</span></a></div>
+        <div className="hero-figure"><img src={photos.van} alt="Moving team beside a vehicle" /><div className="hero-note"><span>01 / 06</span><strong>Clear it. Load it. Done.</strong></div></div>
+        <div className="hero-cards">{services.slice(0, 2).map((service) => <button className="hero-card" key={service.title} onClick={() => navigate('services')}><img src={service.image} alt="" /><small>{service.eyebrow}</small><strong>{service.title}</strong></button>)}</div>
       </div>
-      <div className="hero-bottom container"><span>Residential & commercial inquiries</span><span className="hero-bottom-line" /><span>Serving Phoenix, AZ</span></div>
+      <div className="hero-bottom"><span>Residential & commercial inquiries</span><span className="hero-bottom-line" /><span>Serving Phoenix, AZ</span></div>
+    </section>
+    <section className="services-preview section-pad"><div className="container"><SectionHeading eyebrow="What we do" title="Services built around" accent="your next step." copy="Pick the help you need. We will talk through the details and help you decide what comes next." /><div className="service-grid">{services.map((service, index) => <ServiceCard service={service} index={index} key={service.title} onClick={() => navigate('services')} />)}</div><div className="center-action"><button className="text-link" onClick={() => navigate('services')}>See all services <ArrowRight size={17} /></button></div></div></section>
+    <section className="stats-strip container"><div><strong>06</strong><span>ways to<br />clear space</span></div><div><strong>PHX</strong><span>your local<br />service area</span></div><div><strong>01</strong><span>easy call<br />to get started</span></div><div><strong>NOW</strong><span>make room<br />for what matters</span></div></section>
+    <section className="promo-grid container">
+      <article className="promo-card">
+        <img src={photos.moving} alt="Person loading furniture into a vehicle" loading="lazy" />
+        <span className="giant-word" aria-hidden="true">move</span>
+        <div className="promo-body"><span className="promo-tag"><Truck size={13} /> 01 / Move forward</span><h2>Big jobs.<br />Handled simply.</h2><p>Whether a single piece needs to go or a whole property needs clearing, start with one conversation and let the next step feel lighter.</p><ul><li><Check size={14} /> Six focused services</li><li><Check size={14} /> Phoenix-based service area</li><li><Check size={14} /> Clear, direct communication</li></ul><button className="promo-link" onClick={() => navigate('services')}>Explore services <ArrowRight size={16} /></button></div>
+      </article>
+      <article className="promo-card">
+        <img src={photos.greenSofa} alt="Furniture being moved out of a home" loading="lazy" />
+        <span className="giant-word" aria-hidden="true">clear</span>
+        <div className="promo-body"><span className="promo-tag"><Sparkles size={13} /> Ready when you are</span><h2>Ready to clear<br />out your space?</h2><p>Tell us what needs to move, what needs to go, or what needs a fresh start.</p><button className="promo-link" onClick={() => navigate('contact')}>Start a conversation <ArrowRight size={16} /></button></div>
+      </article>
     </section>
     <section className="intro-section container section-pad">
       <div className="intro-heading"><span className="eyebrow">The RDZ difference</span><h2>Less clutter.<br /><span>More possibility.</span></h2></div><div className="intro-copy"><p>From unwanted furniture and appliances to property cleanouts and debris, RDZ 5STAR helps you clear the way without the runaround.</p><button className="text-link" onClick={() => navigate('about')}>Get to know us <ArrowUpRight size={17} /></button></div>
     </section>
-    <section className="feature-section container">
-      <div className="feature-image image-card"><img src={photos.moving} alt="Person loading furniture into a vehicle" loading="lazy" /><span className="image-label">01 / Move forward</span></div>
-      <div className="feature-content"><div className="feature-icon"><Truck size={22} /></div><h2>Big jobs.<br /><span>Handled simply.</span></h2><p>Whether a single piece needs to go or a whole property needs clearing, start with one conversation and let the next step feel lighter.</p><div className="feature-list"><div><Check size={15} /> Six focused services</div><div><Check size={15} /> Phoenix-based service area</div><div><Check size={15} /> Clear, direct communication</div></div><button className="button button-dark" onClick={() => navigate('services')}>Explore services <ArrowRight size={17} /></button></div>
-    </section>
-    <section className="stats-strip container"><div><strong>06</strong><span>ways to<br />clear space</span></div><div><strong>PHX</strong><span>your local<br />service area</span></div><div><strong>01</strong><span>easy call<br />to get started</span></div><div><strong>NOW</strong><span>make room<br />for what matters</span></div></section>
-    <section className="services-preview section-pad"><div className="container"><SectionHeading eyebrow="What we do" title="Services built around" accent="your next step." copy="Pick the help you need. We will talk through the details and help you decide what comes next." /><div className="service-grid">{services.map((service, index) => <ServiceCard service={service} index={index} key={service.title} onClick={() => navigate('services')} />)}</div><div className="center-action"><button className="text-link" onClick={() => navigate('services')}>See all services <ArrowRight size={17} /></button></div></div></section>
-    <section className="quote-banner container"><div><span className="eyebrow light">Ready when you are</span><h2>Ready to clear<br /><em>out your space?</em></h2></div><div><p>Tell us what needs to move, what needs to go, or what needs a fresh start.</p><button className="button button-light" onClick={() => navigate('contact')}>Start a conversation <ArrowUpRight size={17} /></button></div></section>
     <FAQSection />
   </>;
 }
 
 function SectionHeading({ eyebrow, title, accent, copy }: { eyebrow: string; title: string; accent: string; copy: string }) {
-  return <div className="section-heading"><div><span className="eyebrow">{eyebrow}</span><h2>{title}<br /><span>{accent}</span></h2></div><p>{copy}</p></div>;
+  return <div className="section-heading"><div><span className="eyebrow">{eyebrow}</span><h2>{title} <br /><span>{accent}</span></h2></div><p>{copy}</p></div>;
 }
 
 function ServiceCard({ service, index, onClick }: { service: Service; index: number; onClick: () => void }) {
@@ -328,7 +336,7 @@ function ValueItem({ icon: Icon, title, copy }: { icon: LucideIcon; title: strin
 }
 
 function PageHero({ eyebrow, title, copy, image }: { eyebrow: string; title: ReactNode; copy: string; image: string }) {
-  return <section className="page-hero"><div className="page-hero-image" style={{ backgroundImage: `url(${image})` }} /><div className="page-hero-overlay" /><div className="container page-hero-content"><span className="eyebrow light"><span className="eyebrow-dot" /> {eyebrow}</span><h1>{title}</h1><p>{copy}</p></div></section>;
+  return <section className="page-hero"><div className="page-hero-image" style={{ backgroundImage: `url(${image})` }} /><span className="giant-word" aria-hidden="true">RDZ 5STAR</span><div className="container page-hero-content"><span className="eyebrow light"><span className="eyebrow-dot" /> {eyebrow}</span><h1>{title}</h1><p>{copy}</p></div></section>;
 }
 
 function ServicesPage({ navigate }: { navigate: (page: Page) => void }) {
